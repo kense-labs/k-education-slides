@@ -1,7 +1,7 @@
 namespace education_slides;
 
 import std;
-import .internal.core;
+import .internal.education_slides_core;
 
 struct SlideDeck {
     ok:              bool = false,
@@ -27,7 +27,7 @@ fn make_slides(md: const u8[:], max_lines_per_slide: i64) -> SlideDeck {
     while pos < md.len {
         var eol = pos;
         while eol < md.len && md[eol] != 10 { eol += 1; }
-        if core::is_divider(md, pos, eol) {
+        if education_slides_core::is_divider(md, pos, eol) {
             if cur_lines > max_lines_seen { max_lines_seen = cur_lines; }
             slides += 1;
             cur_lines = 0;

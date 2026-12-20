@@ -1,4 +1,4 @@
-namespace core;
+namespace education_slides_core;
 
 import std;
 
