@@ -9,5 +9,10 @@ fn main() {
     let over = education_slides::make_slides(deck, 1);
     assert(!over.ok && over.rc == 2);
     assert(education_slides::slides_diagnostic(over.rc) == "slide_exceeds_max_lines_budget");
+
+    let e1 = education_slides::make_slides("", 3);
+    assert(!e1.ok && e1.rc == 1);
+    assert(education_slides::slides_diagnostic(0) == "ok");
+    assert(education_slides::slides_diagnostic(1) == "empty_deck_or_invalid_limit");
     print("E2E OK");
 }
