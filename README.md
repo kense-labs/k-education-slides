@@ -1,6 +1,6 @@
 # k-education-slides
 
-K1978 · 代码演示文稿 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1978 · 代码演示文稿 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 代码演示文稿切分器，按 "---" 分页符统计幻灯片页数与单页最大行数，并在超出每页行数预算时阻断。
 
@@ -11,7 +11,7 @@ K1978 · 代码演示文稿 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import education_slides;`：
 
 ```sh
-k add kense-labs/k-education-slides --version "^0.1.0"
+k add kense-labs/k-education-slides --version "^0.1.1"
 k lock
 k audit
 ```
