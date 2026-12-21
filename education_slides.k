@@ -10,13 +10,13 @@ struct SlideDeck {
     max_slide_lines: i64  = 0,
 }
 
-fn slides_diagnostic(rc: i64) -> const u8[:] {
+inline fn slides_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_deck_or_invalid_limit"; }
     return "slide_exceeds_max_lines_budget";
 }
 
-fn make_slides(md: const u8[:], max_lines_per_slide: i64) -> SlideDeck {
+inline fn make_slides(md: const u8[:], max_lines_per_slide: i64) -> SlideDeck {
     if md.len == 0 || max_lines_per_slide <= 0 {
         return SlideDeck { ok: false, rc: 1, .. };
     }
@@ -26,7 +26,7 @@ fn make_slides(md: const u8[:], max_lines_per_slide: i64) -> SlideDeck {
     var pos:            i64 = 0;
     while pos < md.len {
         var eol = pos;
-        while eol < md.len && md[eol] != 10 { eol += 1; }
+        while eol >= 0 && eol < md.len && md[eol] != 10 { eol += 1; }
         if education_slides_core::is_divider(md, pos, eol) {
             if cur_lines > max_lines_seen { max_lines_seen = cur_lines; }
             slides += 1;
